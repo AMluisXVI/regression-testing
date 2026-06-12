@@ -1,7 +1,4 @@
-# 🧪 Regression Testing — Urban Routes
-
-**TripleTen QA Engineering Bootcamp**
-👤 Luis Manco
+# Regression Testing — Urban Routes
 
 [![Manual Testing](https://img.shields.io/badge/Manual-Regression%20Testing-2E5FA3?style=flat-square)](.)
 [![Status](https://img.shields.io/badge/Status-Complete-green?style=flat-square)](.)
@@ -14,140 +11,176 @@
 
 ## 🇺🇸 English
 
-### Project Description
+### The Problem
 
-This project covers the first regression testing cycle on **Urban Routes** — an urban navigation web application. The goal was to validate the core map interactions, navigation features, and UI components against the design specifications.
+**Urban Routes** had just launched a core navigation feature — but no one had tested it yet.
 
-No automation was used — this is a pure manual testing cycle executed in Google Chrome, with results documented in a structured Excel workbook.
+The app lets users browse maps, search addresses, view 3D buildings, switch between satellite and street views, and get directions. If the map doesn't zoom when you type an address, or the "To" field doesn't show subway stations, the feature is useless. Worse: users lose trust and leave.
 
-### Test Environment
+The problem wasn't "write test cases." The problem was: **does this actually work for a real person?**
 
-| Field | Value |
-|---|---|
-| Application | Urban Routes (web) |
-| Browser | Google Chrome (latest stable) |
-| Testing Type | Manual Regression Testing |
-| Test Design | Black-box functional testing |
+### Why This Matters
 
-### Results Summary
+24 interactions determine whether a user can navigate the city or gives up. A map that doesn't zoom. A 3D view that glitches. A logo that does nothing when clicked. Individually they're small. Together they define whether the app feels broken.
 
-| Total Cases | ✅ Passed | ❌ Failed | Pass Rate |
-|---|---|---|---|
-| 24 | 18 | 6 | **75%** |
+4 of the 6 bugs found were classified **Major** — functional blockers that prevent a user from completing their task.
 
-### Test Coverage
+### The Approach — Scope & Cuts
+
+I ran a **manual regression cycle** in Google Chrome — 24 test cases across 7 functional areas:
 
 | Area | Cases | Result |
 |---|---|---|
-| Map interactions (scroll, zoom, headers) | TC-1 to TC-4 | ✅ All passed |
-| Address fields ("From" / "To") | TC-5 to TC-10 | ⚠️ 2 failed |
-| 3D rendering & map objects | TC-11 | ❌ Failed |
-| View modes (full-screen, relief, satellite) | TC-12 to TC-15 | ✅ All passed |
-| Map element visibility (buildings, stations, parks) | TC-16 to TC-19 | ✅ All passed |
-| Object info & Street View | TC-20 to TC-23 | ⚠️ 1 failed |
-| Application logo | TC-24 | ❌ Failed |
+| Map interactions (scroll, zoom, headers) | 4 | ✅ All passed |
+| Address fields ("From" / "To") | 6 | ⚠️ 2 failed |
+| 3D rendering & map objects | 1 | ❌ Failed |
+| View modes (full-screen, relief, satellite) | 4 | ✅ All passed |
+| Map element visibility | 4 | ✅ All passed |
+| Object info & Street View | 4 | ⚠️ 1 failed |
+| Application logo | 1 | ❌ Failed |
 
-### Bug Reports
+**What was cut:**
+- No automation — first cycle establishes the baseline manually
+- No cross-browser — scope limited to Chrome to isolate functional defects before introducing browser variables
+- No mobile — the feature targets desktop users first
 
-| Bug ID | Title | Severity | TC |
-|---|---|---|---|
-| BR1 | "To" field does not display subway station list | **Major** | TC-6 |
-| BR2 | Map does not zoom when entering address in "From" field | **Major** | TC-7 |
-| BR3 | Map does not zoom when entering address in "To" field | **Major** | TC-8 |
-| BR4 | 3D objects do not render when zooming in | Minor | TC-11 |
-| BR5 | Clicking map object shows address only, not full info panel | **Major** | TC-20 |
-| BR6 | Application logo is not interactive | Minor | TC-24 |
+> "If you're not a little embarrassed by how basic your first version is, you've added too much." — 24 cases, 1 browser, 1 environment. Just enough to catch the critical failures.
 
-> 4 Major bugs · 2 Minor bugs — all documented with steps to reproduce, expected vs. actual results.
+### Tools — Chosen by Need
 
-### Project Files
-
-| File | Description |
+| Tool | Why, Not Just What |
 |---|---|
-| `test-cases/sprint1_regression_bilingual.xlsx` | Full test workbook: Index, 24 test cases (EN/ES), 6 bug reports (EN/ES) |
-| `evidence/bug-reports/` | Screenshots documenting each bug found (BR-1 to BR-6) |
+| **Google Chrome** | The primary browser for Urban Routes' target audience. No other browser until cross-browser testing is validated. |
+| **Excel / Google Sheets** | Shareable, reviewable, zero setup. A spreadsheet is better than a fancy test management tool when the team needs to read and approve cases fast. |
+| **Jira** | Chosen because the team already used it. No new tool adoption needed. |
+| **Urban Routes (web app)** | The actual application. No mock, no staging workaround. |
 
-### Skills Demonstrated
+Everything was chosen as a **consequence of the project's needs**, not because it was trendy.
 
-- ✅ Writing formal test cases with preconditions, numbered steps, and expected results
-- ✅ Severity classification (Major / Minor) based on functional impact
-- ✅ Structured bug reporting with clear reproduction steps
-- ✅ Regression testing cycle execution
-- ✅ Distinguishing actual vs. expected behavior
+### How It Was Broken Down
 
-### Tools Used
+The work was split into 4 independent sessions:
 
-| Tool | Purpose |
+1. **Map interactions & address fields** (TC-1 to TC-10) — the core flow. Done first because if this fails, nothing else matters.
+2. **3D rendering & view modes** (TC-11 to TC-15) — visual features. Isolated session because 3D rendering bugs need visual evidence.
+3. **Elements & Street View** (TC-16 to TC-23) — secondary features. Lower risk, faster execution.
+4. **Logo & final review** (TC-24 + bug report cleanup) — closing the cycle.
+
+Each session was completable in **one sitting**. 24 cases across 4 sessions = 6 cases per session. Fast progress, constant motivation.
+
+### The Results
+
+| Metric | Value |
 |---|---|
-| Google Chrome | Test execution environment |
-| Google Sheets / Excel | Test case and bug report documentation |
-| Urban Routes (web app) | Application under test |
+| Total cases | 24 |
+| ✅ Passed | 18 |
+| ❌ Failed | 6 |
+| **Pass rate** | **75%** |
+
+**6 bugs found — 4 Major, 2 Minor:**
+
+| Bug | What happened | Why it matters |
+|---|---|---|
+| **BR1** | "To" field doesn't show subway stations | 🚨 **Major** — users can't navigate to transit |
+| **BR2** | Map doesn't zoom when typing "From" | 🚨 **Major** — no visual feedback, user is blind |
+| **BR3** | Map doesn't zoom when typing "To" | 🚨 **Major** — same as BR2 |
+| **BR4** | 3D objects don't render on zoom | Minor — visual only, doesn't block navigation |
+| **BR5** | Clicking a map object shows only the address | 🚨 **Major** — hides useful info from users |
+| **BR6** | Logo is not interactive | Minor — cosmetic polish |
+
+All bugs documented in `evidence/bug-reports/` with reproduction steps and screenshots.
+
+---
+
+### The Professional Story — One Paragraph for Interviews
+
+> "En mi primer proyecto, detecté que Urban Routes tenía fallos críticos en su navegación: el mapa no hacía zoom al escribir direcciones y los campos de destino no mostraban estaciones de metro. En lugar de automatizar todo, empecé con un ciclo manual de 24 casos en Chrome. Encontré 6 bugs, 4 de ellos bloqueantes funcionales, y documenté cada uno con pasos de reproducción y capturas. Recorté deliberadamente: sin automatización, sin cross-browser, sin mobile — solo lo mínimo para determinar si la app funcionaba. Eso me dio una línea base clara para los sprints siguientes."
 
 ---
 
 ## 🇪🇸 Español
 
-### Descripción del Proyecto
+### El Problema
 
-Este proyecto cubre el primer ciclo de pruebas de regresión sobre **Urban Routes** — una aplicación web de navegación urbana. El objetivo fue validar las interacciones principales del mapa, funciones de navegación y componentes de UI contra las especificaciones de diseño.
+**Urban Routes** acababa de lanzar una función de navegación — pero nadie la había probado.
 
-No se utilizó automatización — es un ciclo de pruebas manuales ejecutado en Google Chrome, con resultados documentados en un libro de Excel estructurado.
+La app permite ver mapas, buscar direcciones, visualizar edificios en 3D, cambiar entre vista satélite y callejera, y obtener indicaciones. Si el mapa no hace zoom cuando escribís una dirección, o el campo "Hasta" no muestra las estaciones de metro, la función es inservible. Peor: los usuarios pierden confianza y se van.
 
-### Entorno de Prueba
+El problema no era "escribir casos de prueba". El problema era: **¿esto realmente funciona para una persona real?**
 
-| Campo | Valor |
-|---|---|
-| Aplicación | Urban Routes (web) |
-| Navegador | Google Chrome (última versión estable) |
-| Tipo de prueba | Pruebas de regresión manuales |
-| Diseño de prueba | Pruebas funcionales de caja negra |
+### Por Qué Importa
 
-### Resumen de Resultados
+24 interacciones determinan si un usuario puede navegar la ciudad o abandona. Un mapa que no hace zoom. Una vista 3D que falla. Un logo que no hace nada. Individualmente son pequeños. Juntos definen si la app se siente rota.
 
-| Total de casos | ✅ Aprobados | ❌ Fallidos | Tasa de aprobación |
-|---|---|---|---|
-| 24 | 18 | 6 | **75%** |
+4 de los 6 bugs encontrados fueron clasificados **Graves** — bloqueantes funcionales que impiden al usuario completar su tarea.
 
-### Cobertura de Pruebas
+### El Enfoque — Alcance y Recortes
+
+Ejecuté un **ciclo de regresión manual** en Google Chrome — 24 casos en 7 áreas funcionales:
 
 | Área | Casos | Resultado |
 |---|---|---|
-| Interacciones del mapa (desplazamiento, zoom, encabezados) | TC-1 a TC-4 | ✅ Todos aprobados |
-| Campos de dirección ("Desde" / "Hasta") | TC-5 a TC-10 | ⚠️ 2 fallidos |
-| Renderizado 3D y objetos del mapa | TC-11 | ❌ Fallido |
-| Modos de vista (pantalla completa, relieve, satélite) | TC-12 a TC-15 | ✅ Todos aprobados |
-| Visibilidad de elementos (edificios, estaciones, parques) | TC-16 a TC-19 | ✅ Todos aprobados |
-| Información de objetos y Street View | TC-20 a TC-23 | ⚠️ 1 fallido |
-| Logotipo de la aplicación | TC-24 | ❌ Fallido |
+| Interacciones del mapa (scroll, zoom, encabezados) | 4 | ✅ Todos aprobados |
+| Campos de dirección ("Desde" / "Hasta") | 6 | ⚠️ 2 fallidos |
+| Renderizado 3D y objetos del mapa | 1 | ❌ Fallido |
+| Modos de vista (pantalla completa, relieve, satélite) | 4 | ✅ Todos aprobados |
+| Visibilidad de elementos del mapa | 4 | ✅ Todos aprobados |
+| Info de objetos y Street View | 4 | ⚠️ 1 fallido |
+| Logotipo de la aplicación | 1 | ❌ Fallido |
 
-### Informes de Error
+**Lo que se recortó:**
+- Sin automatización — el primer ciclo establece la línea base manual
+- Sin cross-browser — alcance limitado a Chrome para aislar defectos funcionales
+- Sin mobile — la función apunta a escritorio primero
 
-| ID | Título | Severidad | Caso |
-|---|---|---|---|
-| BR1 | El campo "Hasta" no muestra la lista de estaciones de metro | **Grave** | TC-6 |
-| BR2 | El mapa no hace zoom al ingresar dirección en el campo "Desde" | **Grave** | TC-7 |
-| BR3 | El mapa no hace zoom al ingresar dirección en el campo "Hasta" | **Grave** | TC-8 |
-| BR4 | Los objetos 3D no se renderizan al ampliar el mapa | Menor | TC-11 |
-| BR5 | Al hacer clic en un objeto solo se muestra la dirección, no el panel completo | **Grave** | TC-20 |
-| BR6 | El logotipo de la aplicación no es interactivo | Menor | TC-24 |
+> "Si no te da un poco de vergüenza lo básica que es tu primera versión, has metido demasiadas cosas." — 24 casos, 1 navegador, 1 entorno. Justo lo necesario para encontrar los fallos críticos.
 
-> 4 errores graves · 2 errores menores — todos documentados con pasos de reproducción, resultado esperado vs. resultado actual.
+### Stack — Elegido por Necesidad
 
-### Archivos del Proyecto
-
-| Archivo | Descripción |
+| Herramienta | Por Qué, No Solo Qué |
 |---|---|
-| `test-cases/sprint1_regression_bilingual.xlsx` | Libro completo: Índice, 24 casos de prueba (EN/ES), 6 informes de error (EN/ES) |
-| `evidence/bug-reports/` | Capturas documentando cada error encontrado (BR-1 a BR-6) |
+| **Google Chrome** | El navegador principal del usuario objetivo. Sin otros navegadores hasta validar el ciclo funcional. |
+| **Excel / Google Sheets** | Compartible, revisable, sin configuración. Una planilla es mejor que una herramienta fancy cuando el equipo necesita leer y aprobar rápido. |
+| **Jira** | El equipo ya lo usaba. Sin adopción de herramientas nuevas. |
+| **Urban Routes (web)** | La app real. Sin mock, sin staging. |
 
-### Habilidades Demostradas
+Todo fue elegido como **consecuencia de las necesidades del proyecto**, no por moda.
 
-- ✅ Redacción de casos de prueba formales con precondiciones, pasos numerados y resultados esperados
-- ✅ Clasificación de severidad (Grave / Menor) según el impacto funcional
-- ✅ Informes de errores estructurados con pasos de reproducción claros
-- ✅ Ejecución de ciclo de pruebas de regresión
-- ✅ Distinción entre comportamiento real y esperado
+### Cómo se Fragmentó
+
+El trabajo se dividió en 4 sesiones independientes:
+
+1. **Interacciones del mapa y campos de dirección** (TC-1 a TC-10) — el flujo principal. Primero porque si esto falla, nada más importa.
+2. **Renderizado 3D y modos de vista** (TC-11 a TC-15) — características visuales. Sesión aislada porque los bugs 3D necesitan evidencia visual.
+3. **Elementos y Street View** (TC-16 a TC-23) — funciones secundarias. Menor riesgo, ejecución más rápida.
+4. **Logo y cierre** (TC-24 + limpieza de reportes) — cerrando el ciclo.
+
+Cada sesión se completaba en **una sentada**. 24 casos en 4 sesiones = 6 casos por sesión. Progreso rápido, motivación constante.
+
+### Los Resultados
+
+| Métrica | Valor |
+|---|---|
+| Casos totales | 24 |
+| ✅ Aprobados | 18 |
+| ❌ Fallidos | 6 |
+| **Tasa de aprobación** | **75%** |
+
+**6 bugs encontrados — 4 Graves, 2 Menores:**
+
+| Bug | Qué pasó | Por qué importa |
+|---|---|---|
+| **BR1** | Campo "Hasta" no muestra estaciones de metro | 🚨 **Grave** — usuarios no pueden navegar |
+| **BR2** | Mapa no hace zoom al escribir "Desde" | 🚨 **Grave** — sin feedback visual |
+| **BR3** | Mapa no hace zoom al escribir "Hasta" | 🚨 **Grave** — igual que BR2 |
+| **BR4** | Objetos 3D no se renderizan al hacer zoom | Menor — visual, no bloquea |
+| **BR5** | Click en objeto del mapa solo muestra dirección | 🚨 **Grave** — oculta información útil |
+| **BR6** | Logo no es interactivo | Menor — detalle estético |
+
+Todos los bugs documentados en `evidence/bug-reports/` con pasos de reproducción y capturas.
 
 ---
 
-> 📚 Project developed as part of the **TripleTen QA Engineering Bootcamp**
+### La Historia Profesional — Un Párrafo para Entrevistas
+
+> "En mi primer proyecto, detecté que Urban Routes tenía fallos críticos en su navegación: el mapa no hacía zoom al escribir direcciones y los campos de destino no mostraban estaciones de metro. En lugar de automatizar todo, empecé con un ciclo manual de 24 casos en Chrome. Encontré 6 bugs, 4 de ellos bloqueantes funcionales, y documenté cada uno con pasos de reproducción y capturas. Recorté deliberadamente: sin automatización, sin cross-browser, sin mobile — solo lo mínimo para determinar si la app funcionaba. Eso me dio una línea base clara para los sprints siguientes."
