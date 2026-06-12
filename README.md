@@ -94,7 +94,7 @@ All bugs documented in `evidence/bug-reports/` with reproduction steps and scree
 
 ### The Professional Story — One Paragraph for Interviews
 
-> "En mi primer proyecto, detecté que Urban Routes tenía fallos críticos en su navegación: el mapa no hacía zoom al escribir direcciones y los campos de destino no mostraban estaciones de metro. En lugar de automatizar todo, empecé con un ciclo manual de 24 casos en Chrome. Encontré 6 bugs, 4 de ellos bloqueantes funcionales, y documenté cada uno con pasos de reproducción y capturas. Recorté deliberadamente: sin automatización, sin cross-browser, sin mobile — solo lo mínimo para determinar si la app funcionaba. Eso me dio una línea base clara para los sprints siguientes."
+> "In my first project, I found that Urban Routes had critical navigation failures: the map didn't zoom when typing addresses and the destination field didn't show subway stations. Instead of automating everything, I started with a manual cycle of 24 cases in Chrome. I found 6 bugs, 4 of them functional blockers, and documented each one with reproduction steps and screenshots. I deliberately cut: no automation, no cross-browser, no mobile — just the minimum to determine if the app worked. That gave me a clear baseline for the following sprints."
 
 ---
 
