@@ -1,15 +1,17 @@
-# Regression Testing — Urban Routes
+<div align="center">
 
-[![Manual Testing](https://img.shields.io/badge/Manual-Regression%20Testing-2E5FA3?style=flat-square)](.)
-[![Status](https://img.shields.io/badge/Status-Complete-green?style=flat-square)](.)
-[![Pass Rate](https://img.shields.io/badge/Pass%20Rate-75%25-orange?style=flat-square)](.)
-[![Bugs](https://img.shields.io/badge/Bugs%20Found-6-red?style=flat-square)](.)
+<img src=".github/readme/header.svg" width="100%" alt="Regression Testing — Urban Routes"/>
+
+[![Manual Testing](https://img.shields.io/badge/Manual-Regression%20Testing-2E5FA3?style=flat-square&labelColor=000000)](.) [![Status](https://img.shields.io/badge/Status-Complete-3fb950?style=flat-square&labelColor=000000)](.) [![Pass Rate](https://img.shields.io/badge/Pass%20Rate-75%25-ffb86c?style=flat-square&labelColor=000000)](.) [![Bugs](https://img.shields.io/badge/Bugs%20Found-6-ff5f56?style=flat-square&labelColor=000000)](.)
+
+</div>
 
 🇺🇸 [English](#-english) · 🇪🇸 [Español](#-español)
 
-## 📌 At a glance · En resumen
+<a id="-at-a-glance--en-resumen"></a>
+<img src=".github/readme/s01.svg" width="100%" alt="At a glance · En resumen"/>
 
-| | |
+| Field · Campo | Detail · Detalle |
 |---|---|
 | **Type · Tipo** | Manual regression testing · Pruebas manuales de regresión |
 | **Context · Contexto** | TripleTen QA Engineering bootcamp, Sprint 1 |
@@ -18,9 +20,9 @@
 | **Result · Resultado** | 6 bugs (4 major, 2 minor), 75% pass rate · 6 bugs (4 mayores, 2 menores), 75% de aprobación |
 | **Skills · Habilidades** | Regression cycle, test case writing, severity assessment, bug reporting with evidence · Ciclo de regresión, redacción de casos, severidad, reporte de bugs con evidencia |
 
----
+<a id="-english"></a>
+<img src=".github/readme/s02.svg" width="100%" alt="English"/>
 
-## 🇺🇸 English
 
 ### The Problem
 
@@ -101,11 +103,9 @@ Each session was completable in **one sitting**. 24 cases across 4 sessions = 6 
 
 All bugs documented in `evidence/bug-reports/` with reproduction steps and screenshots.
 
----
+<a id="-español"></a>
+<img src=".github/readme/s03.svg" width="100%" alt="Español"/>
 
----
-
-## 🇪🇸 Español
 
 ### El Problema
 
@@ -186,9 +186,9 @@ Cada sesión se completaba en **una sentada**. 24 casos en 4 sesiones = 6 casos 
 
 Todos los bugs documentados en `evidence/bug-reports/` con pasos de reproducción y capturas.
 
----
+<a id="-deliverables--entregables"></a>
+<img src=".github/readme/s04.svg" width="100%" alt="Deliverables · Entregables"/>
 
-## 📂 Deliverables · Entregables
 
 | File · Archivo | What it contains · Qué contiene |
 |---|---|
@@ -199,3 +199,16 @@ Todos los bugs documentados en `evidence/bug-reports/` con pasos de reproducció
 | [`evidence/bug-reports/BR-4.png`](evidence/bug-reports/BR-4.png) | Screenshot of bug BR4 · Captura del bug BR4 |
 | [`evidence/bug-reports/BR-5.png`](evidence/bug-reports/BR-5.png) | Screenshot of bug BR5 · Captura del bug BR5 |
 | [`evidence/bug-reports/BR-6.png`](evidence/bug-reports/BR-6.png) | Screenshot of bug BR6 · Captura del bug BR6 |
+
+<br>
+
+<div align="center">
+
+<a href="https://github.com/AMluisXVI"><img src="https://img.shields.io/badge/MORE_PROJECTS-000000?style=flat-square&logo=github&logoColor=e6edf3"/></a>
+<a href="https://amluisxvi.github.io"><img src="https://img.shields.io/badge/PORTFOLIO-000000?style=flat-square&logo=googlechrome&logoColor=ffb86c"/></a>
+<a href="https://www.linkedin.com/in/amluis16/"><img src="https://img.shields.io/badge/LINKEDIN-000000?style=flat-square&logo=linkedin&logoColor=58a6ff"/></a>
+
+<br><br>
+<img src=".github/readme/footer.svg" width="100%"/>
+
+</div>
