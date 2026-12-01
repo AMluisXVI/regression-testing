@@ -7,6 +7,17 @@
 
 🇺🇸 [English](#-english) · 🇪🇸 [Español](#-español)
 
+## 📌 At a glance · En resumen
+
+| | |
+|---|---|
+| **Type · Tipo** | Manual regression testing · Pruebas manuales de regresión |
+| **Context · Contexto** | TripleTen QA Engineering bootcamp, Sprint 1 |
+| **Tools · Herramientas** | Google Chrome, Jira, Excel |
+| **Scope · Alcance** | 24 test cases across 7 areas · 24 casos en 7 áreas |
+| **Result · Resultado** | 6 bugs (4 major, 2 minor), 75% pass rate · 6 bugs (4 mayores, 2 menores), 75% de aprobación |
+| **Skills · Habilidades** | Regression cycle, test case writing, severity assessment, bug reporting with evidence · Ciclo de regresión, redacción de casos, severidad, reporte de bugs con evidencia |
+
 ---
 
 ## 🇺🇸 English
@@ -177,3 +188,14 @@ Todos los bugs documentados en `evidence/bug-reports/` con pasos de reproducció
 
 ---
 
+## 📂 Deliverables · Entregables
+
+| File · Archivo | What it contains · Qué contiene |
+|---|---|
+| [`test-cases/sprint1_regression_bilingual.xlsx`](test-cases/sprint1_regression_bilingual.xlsx) | Bilingual workbook: test cases and bug reports · Libro bilingüe: casos de prueba y reportes de bugs |
+| [`evidence/bug-reports/BR-1.png`](evidence/bug-reports/BR-1.png) | Screenshot of bug BR1 · Captura del bug BR1 |
+| [`evidence/bug-reports/BR-2.png`](evidence/bug-reports/BR-2.png) | Screenshot of bug BR2 · Captura del bug BR2 |
+| [`evidence/bug-reports/BR-3.png`](evidence/bug-reports/BR-3.png) | Screenshot of bug BR3 · Captura del bug BR3 |
+| [`evidence/bug-reports/BR-4.png`](evidence/bug-reports/BR-4.png) | Screenshot of bug BR4 · Captura del bug BR4 |
+| [`evidence/bug-reports/BR-5.png`](evidence/bug-reports/BR-5.png) | Screenshot of bug BR5 · Captura del bug BR5 |
+| [`evidence/bug-reports/BR-6.png`](evidence/bug-reports/BR-6.png) | Screenshot of bug BR6 · Captura del bug BR6 |
